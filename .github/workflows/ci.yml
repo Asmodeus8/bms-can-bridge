@@ -1,0 +1,70 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    container: espressif/idf:v6.0
+    steps:
+      - uses: actions/checkout@v4
+      - run: make -C test/unit test
+
+  sil:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: sim/requirements.txt
+      - name: virtual CAN bus
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq linux-modules-extra-$(uname -r) can-utils
+          sudo modprobe vcan
+          sudo ip link add dev vcan0 type vcan
+          sudo ip link set up vcan0
+      - run: pip install -r sim/requirements.txt
+      - run: make -C linux
+      - run: SIL_TRACE_DIR=build/sil python -m pytest -v test/sil
+      - run: python tools/plot_sil.py build/sil/charge.csv build/sil/discharge.csv build/sil/charge-discharge.png
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sil-traces
+          path: build/sil
+
+  firmware:
+    runs-on: ubuntu-latest
+    container: espressif/idf:v6.0
+    strategy:
+      matrix:
+        include:
+          - name: esp32
+            args: ""
+          - name: esp32-mqtt
+            args: -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.ci.mqtt"
+          - name: esp32c6
+            args: -D IDF_TARGET=esp32c6
+    steps:
+      - uses: actions/checkout@v4
+      - name: build ${{ matrix.name }}
+        shell: bash
+        run: |
+          . $IDF_PATH/export.sh >/dev/null
+          cd firmware
+          idf.py -B build/${{ matrix.name }} -D SDKCONFIG=build/${{ matrix.name }}/sdkconfig ${{ matrix.args }} build
+          idf.py -B build/${{ matrix.name }} size
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bms-can-bridge-${{ matrix.name }}
+          path: |
+            firmware/build/${{ matrix.name }}/bms-can-bridge.bin
+            firmware/build/${{ matrix.name }}/bootloader/bootloader.bin
+            firmware/build/${{ matrix.name }}/partition_table/partition-table.bin
+            firmware/build/${{ matrix.name }}/flash_args

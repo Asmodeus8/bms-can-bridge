@@ -1,0 +1,67 @@
+menu "BMS CAN bridge"
+
+    config BRIDGE_CELLS
+        int "Cells in series"
+        range 4 24
+        default 16
+
+    config BRIDGE_MAX_CHARGE_A
+        int "Maximum charge current (A)"
+        default 100
+
+    config BRIDGE_MAX_DISCHARGE_A
+        int "Maximum discharge current (A)"
+        default 120
+
+    config BRIDGE_TWAI_TX_GPIO
+        int "CAN TX GPIO (to SN65HVD230 D)"
+        default 5
+
+    config BRIDGE_TWAI_RX_GPIO
+        int "CAN RX GPIO (from SN65HVD230 R)"
+        default 4
+
+    config BRIDGE_UART_TX_GPIO
+        int "BMS UART TX GPIO"
+        default 17
+
+    config BRIDGE_UART_RX_GPIO
+        int "BMS UART RX GPIO"
+        default 16
+
+    config BRIDGE_LED_GPIO
+        int "Status LED GPIO (-1 for none)"
+        default 2
+
+    config BRIDGE_MQTT
+        bool "Publish telemetry over Wi-Fi/MQTT"
+        default n
+
+    config BRIDGE_WIFI_SSID
+        string "Wi-Fi SSID"
+        depends on BRIDGE_MQTT
+
+    config BRIDGE_WIFI_PASS
+        string "Wi-Fi password"
+        depends on BRIDGE_MQTT
+
+    config BRIDGE_MQTT_URI
+        string "MQTT broker URI"
+        default "mqtt://gridnest.local:1883"
+        depends on BRIDGE_MQTT
+
+    config BRIDGE_MQTT_USER
+        string "MQTT user"
+        default "bms-bridge"
+        depends on BRIDGE_MQTT
+
+    config BRIDGE_MQTT_PASS
+        string "MQTT password"
+        depends on BRIDGE_MQTT
+
+    config BRIDGE_SOC_TOPIC
+        string "State-of-charge topic"
+        default "gridnest/site/soc"
+        depends on BRIDGE_MQTT
+
+endmenu

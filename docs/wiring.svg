@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 520" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13">
+  <rect width="980" height="520" fill="#0f1317"/>
+  <style>
+    .box { fill: #161c22; stroke: #2c3640; stroke-width: 1.2; }
+    .esp { fill: #13261b; stroke: #2f6b45; }
+    .xcvr { fill: #14202e; stroke: #2f5580; }
+    .bat { fill: #261f12; stroke: #7a5f24; }
+    .t { fill: #e9edf1; }
+    .s { fill: #8e9aa6; font-size: 11.5px; }
+    .pin { fill: #cfe8d6; font-family: Consolas, Menlo, monospace; font-size: 12px; }
+    .w { stroke-width: 2; fill: none; }
+    .can { stroke: #5fb3ff; }
+    .uart { stroke: #b98cff; }
+    .pwr { stroke: #f2554a; }
+    .io { stroke: #f2b84b; }
+  </style>
+
+  <text x="40" y="38" class="t" font-size="18" font-weight="600">BMS CAN bridge · wiring</text>
+  <text x="40" y="58" class="s">ESP32 between a Daly BMS (UART, 9600 8N1) and an inverter's Pylontech battery port (CAN, 500 kbit/s)</text>
+
+  <rect x="40" y="96" width="220" height="230" rx="12" class="box bat"/>
+  <text x="58" y="124" class="t" font-weight="600">48 V LFP pack</text>
+  <text x="58" y="142" class="s">16S · 100 Ah</text>
+  <rect x="58" y="160" width="184" height="100" rx="9" class="box"/>
+  <text x="72" y="184" class="t" font-weight="600">Daly smart BMS</text>
+  <text x="72" y="204" class="pin">UART TX</text>
+  <text x="72" y="224" class="pin">UART RX</text>
+  <text x="72" y="244" class="pin">GND</text>
+  <text x="58" y="300" class="s">pack + / −</text>
+
+  <path class="w uart" d="M242 200 H300 V214 H360"/>
+  <path class="w uart" d="M360 238 H300 V220 H242"/>
+  <text x="270" y="276" class="s">3.3 V TTL</text>
+  <text x="270" y="292" class="s">via ADuM1201</text>
+
+  <path class="w pwr" d="M120 326 V420 H360"/>
+  <rect x="360" y="398" width="200" height="46" rx="9" class="box"/>
+  <text x="376" y="420" class="t">Isolated DC-DC</text>
+  <text x="376" y="436" class="s">36-75 V in → 5 V</text>
+  <path class="w pwr" d="M460 398 V346"/>
+
+  <rect x="360" y="96" width="200" height="250" rx="12" class="box esp"/>
+  <text x="378" y="124" class="t" font-weight="600">ESP32</text>
+  <text x="378" y="142" class="s">ESP-IDF v6 · FreeRTOS</text>
+  <text x="378" y="208" class="pin">GPIO16 RX</text>
+  <text x="378" y="242" class="pin">GPIO17 TX</text>
+  <text x="378" y="282" class="pin">GPIO5  CAN TX</text>
+  <text x="378" y="312" class="pin">GPIO4  CAN RX</text>
+  <text x="378" y="172" class="pin">GPIO2  LED</text>
+  <text x="474" y="334" class="s">5 V</text>
+
+  <path class="w io" d="M560 168 H600"/>
+  <circle cx="610" cy="168" r="7" fill="#f2b84b"/>
+  <text x="626" y="172" class="s">status LED</text>
+
+  <path class="w can" d="M560 278 H640"/>
+  <path class="w can" d="M640 308 H560"/>
+  <rect x="640" y="252" width="150" height="80" rx="10" class="box xcvr"/>
+  <text x="656" y="276" class="t" font-weight="600">SN65HVD230</text>
+  <text x="656" y="294" class="s">3.3 V CAN transceiver</text>
+  <text x="656" y="318" class="s">120 Ω termination</text>
+
+  <path class="w can" d="M790 280 H840"/>
+  <path class="w can" d="M790 304 H840"/>
+  <rect x="840" y="224" width="110" height="136" rx="10" class="box"/>
+  <text x="856" y="250" class="t" font-weight="600">Inverter</text>
+  <text x="856" y="268" class="s">BMS port, RJ45</text>
+  <text x="856" y="290" class="pin">4 CAN-H</text>
+  <text x="856" y="310" class="pin">5 CAN-L</text>
+  <text x="856" y="342" class="s">protocol: Pylon</text>
+
+  <path class="w can" d="M710 460 h28"/><text x="746" y="464" class="s">CAN bus</text>
+  <path class="w uart" d="M710 484 h28"/><text x="746" y="488" class="s">BMS UART</text>
+  <path class="w pwr" d="M820 460 h28"/><text x="856" y="464" class="s">power</text>
+  <path class="w io" d="M820 484 h28"/><text x="856" y="488" class="s">GPIO</text>
+</svg>

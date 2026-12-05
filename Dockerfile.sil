@@ -1,0 +1,5 @@
+FROM python:3.13-slim
+RUN apt-get update && apt-get install -y --no-install-recommends gcc libc6-dev make iproute2 && rm -rf /var/lib/apt/lists/*
+COPY sim/requirements.txt /tmp/req.txt
+RUN pip install --no-cache-dir -r /tmp/req.txt
+WORKDIR /src

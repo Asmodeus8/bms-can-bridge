@@ -1,0 +1,4 @@
+python-can>=4.4
+cantools>=39
+pytest>=8.3
+matplotlib>=3.9

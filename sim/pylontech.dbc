@@ -1,0 +1,51 @@
+VERSION ""
+
+NS_ :
+
+BS_:
+
+BU_: BMS INVERTER
+
+BO_ 849 BMS_Limits: 8 BMS
+ SG_ ChargeVoltageLimit : 0|16@1+ (0.1,0) [0|6553.5] "V" INVERTER
+ SG_ ChargeCurrentLimit : 16|16@1- (0.1,0) [-3276.8|3276.7] "A" INVERTER
+ SG_ DischargeCurrentLimit : 32|16@1- (0.1,0) [-3276.8|3276.7] "A" INVERTER
+ SG_ DischargeVoltageLimit : 48|16@1+ (0.1,0) [0|6553.5] "V" INVERTER
+
+BO_ 853 BMS_SOC: 4 BMS
+ SG_ SOC : 0|16@1+ (1,0) [0|100] "%" INVERTER
+ SG_ SOH : 16|16@1+ (1,0) [0|100] "%" INVERTER
+
+BO_ 854 BMS_Measure: 6 BMS
+ SG_ Voltage : 0|16@1- (0.01,0) [-327.68|327.67] "V" INVERTER
+ SG_ Current : 16|16@1- (0.1,0) [-3276.8|3276.7] "A" INVERTER
+ SG_ Temperature : 32|16@1- (0.1,0) [-3276.8|3276.7] "degC" INVERTER
+
+BO_ 857 BMS_Flags: 7 BMS
+ SG_ ProtCellOverVoltage : 1|1@1+ (1,0) [0|1] "" INVERTER
+ SG_ ProtCellUnderVoltage : 2|1@1+ (1,0) [0|1] "" INVERTER
+ SG_ ProtOverTemp : 3|1@1+ (1,0) [0|1] "" INVERTER
+ SG_ ProtUnderTemp : 4|1@1+ (1,0) [0|1] "" INVERTER
+ SG_ ProtDischargeOverCurrent : 7|1@1+ (1,0) [0|1] "" INVERTER
+ SG_ ProtChargeOverCurrent : 8|1@1+ (1,0) [0|1] "" INVERTER
+ SG_ ProtSystemError : 11|1@1+ (1,0) [0|1] "" INVERTER
+ SG_ AlarmCellHighVoltage : 17|1@1+ (1,0) [0|1] "" INVERTER
+ SG_ AlarmCellLowVoltage : 18|1@1+ (1,0) [0|1] "" INVERTER
+ SG_ AlarmHighTemp : 19|1@1+ (1,0) [0|1] "" INVERTER
+ SG_ AlarmLowTemp : 20|1@1+ (1,0) [0|1] "" INVERTER
+ SG_ AlarmDischargeHighCurrent : 23|1@1+ (1,0) [0|1] "" INVERTER
+ SG_ AlarmChargeHighCurrent : 24|1@1+ (1,0) [0|1] "" INVERTER
+ SG_ AlarmInternalCommFail : 27|1@1+ (1,0) [0|1] "" INVERTER
+ SG_ ModuleCount : 32|8@1+ (1,0) [0|255] "" INVERTER
+
+BO_ 860 BMS_Request: 2 BMS
+ SG_ FullChargeRequest : 3|1@1+ (1,0) [0|1] "" INVERTER
+ SG_ ForceChargeRequest : 5|1@1+ (1,0) [0|1] "" INVERTER
+ SG_ DischargeEnable : 6|1@1+ (1,0) [0|1] "" INVERTER
+ SG_ ChargeEnable : 7|1@1+ (1,0) [0|1] "" INVERTER
+
+BO_ 862 BMS_Name: 8 BMS
+ SG_ Name0 : 0|8@1+ (1,0) [0|255] "" INVERTER
+
+BO_ 773 Inverter_Heartbeat: 8 INVERTER
+ SG_ Counter : 0|8@1+ (1,0) [0|255] "" BMS
